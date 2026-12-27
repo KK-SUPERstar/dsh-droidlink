@@ -819,6 +819,14 @@ setGlobal('fetch', () => new Promise((resolve) => { resolveFetch = resolve; }));
     assert.match(text, /手机扫码即可连接，密码已编入二维码。/);
     assert.match(text, /本页包含连接密码，请勿截图或转发。/);
   });
+  await check('顶部有下载安卓 App 的链接，指向 GitHub 最新 Release', () => {
+    const link = byType(tree, 'a').find((n) => textOf(n).includes('下载安卓 App（APK）'));
+    assert.ok(link, '应当渲染一个下载安卓 App 的链接');
+    assert.equal(link.props.href, 'https://github.com/KK-SUPERstar/dsh-droidlink/releases/latest');
+    assert.equal(link.props.target, '_blank');
+    assert.match(link.props.rel, /noopener/);
+    assert.match(textOf(tree), /GitHub Releases · Android 9\+ · arm64/);
+  });
   await check('HTTP 403 + {ok:false,error} → 显示 error 原文', async () => {
     resolveFetch(jsonResponse(403, { ok: false, error: '配对信息只能在这台电脑上看。' }));
     await tick();

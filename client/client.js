@@ -51,6 +51,7 @@ window.__ModuleLoader__.load({
     var B_RELAY_PATH = '/mini-remote/b-relay';
     var MULTI_RELAY_PATH = '/mini-remote/multi-relay';
     var AI_SETUP_PROMPT = '请使用 dsh-droidlink-setup 技能，帮我配置手机遥控。先问我在什么场景用，一次只问一个问题，不要一次把所有方案都列出来。';
+    var APP_DOWNLOAD_URL = 'https://github.com/KK-SUPERstar/dsh-droidlink/releases/latest';
     var SERVE_PATH = '/mini-remote/serve';
     var FEISHU_PATH = '/mini-remote/feishu';
     var TTS_PATH = '/mini-remote/tts';
@@ -142,6 +143,8 @@ window.__ModuleLoader__.load({
         remoteWindowTitle: L('远程窗口'),
         topSub: L('手机扫码即可连接，密码已编入二维码。'),
         topWarn: L('本页包含连接密码，请勿截图或转发。'),
+        downloadApp: L('下载安卓 App（APK）'),
+        downloadAppHint: 'GitHub Releases · Android 9+ · arm64',
         aiSetupBtn: L('让 AI 带我配置'),
         aiSetupCopied: L('提示词已复制；打开一个新会话粘贴即可。'),
         aiSetupHint: L('会打开新会话并填好提示词，按发送即可。'),
@@ -185,6 +188,8 @@ window.__ModuleLoader__.load({
         remoteWindowTitle: 'Remote Window',
         topSub: 'Scan with your phone to connect — the access token is embedded in the QR code.',
         topWarn: 'This page contains access credentials. Do not screenshot or share it.',
+        downloadApp: 'Download Android App (APK)',
+        downloadAppHint: 'GitHub Releases · Android 9+ · arm64',
         aiSetupBtn: 'Guided AI Setup',
         aiSetupCopied: 'Prompt copied. Paste it into a new chat to start.',
         aiSetupHint: 'Opens a new chat with the setup prompt filled in — press Send to begin.',
@@ -328,6 +333,8 @@ window.__ModuleLoader__.load({
       title: { fontWeight: 600, fontSize: 16, lineHeight: 1.4, marginBottom: 4 },
       muted: { color: 'var(--dsw-alias-label-tertiary,#8b93a1)', fontSize: 12, lineHeight: 1.6 },
       warn: { color: 'var(--dsw-alias-state-warn-primary,#b45309)', fontSize: 12, lineHeight: 1.5, marginTop: 4 },
+      downloadRow: { display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '4px 10px', marginTop: 10 },
+      downloadLink: { color: 'var(--dsw-alias-brand-primary,#2563eb)', fontSize: 13, fontWeight: 600, textDecoration: 'underline' },
       loading: { color: 'var(--dsw-alias-label-tertiary,#8b93a1)', fontSize: 13, marginTop: 12 },
       error: { color: 'var(--dsw-alias-state-error-primary,#dc2626)', fontSize: 13, lineHeight: 1.6, marginTop: 8, whiteSpace: 'pre-wrap', wordBreak: 'break-word' },
       block: { marginTop: 18 },
@@ -2995,6 +3002,16 @@ window.__ModuleLoader__.load({
         ),
         h('div', { style: styles.muted }, ct('topSub', L('手机扫码即可连接，密码已编入二维码。'))),
         h('div', { style: styles.warn }, ct('topWarn', L('本页包含连接密码，请勿截图或转发。'))),
+        h('div', { style: styles.downloadRow },
+          h('a', {
+            href: APP_DOWNLOAD_URL,
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            'data-download-app': '1',
+            style: styles.downloadLink,
+          }, ct('downloadApp', L('下载安卓 App（APK）')) + ' ↗'),
+          h('span', { style: styles.muted }, ct('downloadAppHint', 'GitHub Releases · Android 9+ · arm64')),
+        ),
         h('div', { style: { marginTop: 10 } },
           h('button', {
             type: 'button',

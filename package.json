@@ -1,6 +1,6 @@
 {
   "name": "dsh-droidlink",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "DSH DroidLink：把电脑上的 DeepSeek Harness 接到安卓手机上，随时看进度、回问题、接着对话、完成通知。",
   "type": "module",
   "main": "lib/index.js",

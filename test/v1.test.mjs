@@ -89,7 +89,11 @@ test('订阅位过滤：只订 approval 就不收正文增量', () => {
   hub.publish('assistant.delta', { text: 'ah' })
   hub.publish('approval.requested', { id: 'a1' })
   const body = res.text
-  assert.ok(!body.includes('ah'))
+  // 断言要盯着**事件名**，不能拿两个字符的载荷去搜整份正文：开头那行
+  // `: connected epoch=xxxxxxxx head=1` 里的 epoch 是随机 base36 串，
+  // 有约千分之六的概率自带 "ah"，于是这条会偶发变红（2026-12-28 CI 就这么红了一次，
+  // 而实现一点问题都没有）。
+  assert.ok(!body.includes('assistant.delta'), '正文增量不该发到只订 approval 的订阅上')
   assert.ok(body.includes('approval.requested'))
   opened.close()
 })

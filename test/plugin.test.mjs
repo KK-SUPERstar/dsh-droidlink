@@ -2898,8 +2898,11 @@ test('声明成 volatile 的字段只有那两个：能兑现的才标', async (
     '多标一个是谎话（DSH 就不再重载，而我们手里还是旧值），少标一个就白白多重载一次')
 
   assert.deepEqual(Object.keys(dict).sort(),
-    ["agentAllowManage", "agentAllowShell", "agentAllowWrite", "agentMode", "agentRoots", "agentToken", "agentUrl", "allowAgent", "allowRemoteComputers", "androidApkPath", "bActivationCode", "bHostname", "bRelayEnabled", "bindAddress", "defaultMode", "feishu", "manualPublicUrl", "maxHistory", "multiRelayControlUrl", "multiRelayEnabled", "multiRelayHostname", "notify", "port", "selfRelay", "sensitiveNoTap", "sensitiveNoTapWords", "sensitivePrivacy", "sensitivePrivacyWords", "subagentRouting", "tailnetApiToken", "token", "tts", "tunnel"],
+    ["agentAllowManage", "agentAllowShell", "agentAllowWrite", "agentMode", "agentRoots", "agentToken", "agentUrl", "allowAgent", "allowRemoteComputers", "androidApkPath", "bActivationCode", "bHostname", "bRelayEnabled", "bindAddress", "browseRoots", "defaultMode", "feishu", "manualPublicUrl", "maxHistory", "multiRelayControlUrl", "multiRelayEnabled", "multiRelayHostname", "notify", "port", "selfRelay", "sensitiveNoTap", "sensitiveNoTapWords", "sensitivePrivacy", "sensitivePrivacyWords", "subagentRouting", "tailnetApiToken", "token", "tts", "tunnel"],
     '每个设置都该在声明里露面，否则标准通道看不见它')
+  // `browseRoots`（2026-12-28 渗透报告 F3 的配套）**不标 volatile**：它是手机端
+  // 「新建工作区」能浏览到的额外目录，读的是插件手里那份 settings，改了要重载才认。
+  // 标上 volatile 会变成"DSH 不重载、我们还拿旧值"的谎话——上面那条清单因此没有它。
   // 飞书那一块**故意不标 volatile**：它的长连接是拿 appId/appSecret 建的，改了凭据
   // 就得把连接整个换掉，"就地改一个值"兑现不了。上面那条 volatile 清单因此不该有它。
   // 跨机那个总开关（`allowRemoteComputers`，2026-10-16 第二步）同样不标：它由插件

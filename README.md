@@ -39,6 +39,14 @@ flutter build apk --release
 3. 配对后，在手机上查看会话进度、回复提问、处理审批、继续对话。
 4. 在「更多」页可以开启应用锁和桌面快捷方式。
 
+## 界面截图
+
+| 首页 | 会话列表 | 更多功能 |
+| :---: | :---: | :---: |
+| <img src="screenshots/home.jpg" width="240"> | <img src="screenshots/drawer.jpg" width="240"> | <img src="screenshots/more.jpg" width="240"> |
+| 聊天 | 聊天菜单 | 搜索与功能 |
+| <img src="screenshots/chat.jpg" width="240"> | <img src="screenshots/chat-menu.jpg" width="240"> | <img src="screenshots/search.jpg" width="240"> |
+
 ## 许可
 
 本项目基于 DSH Everywhere（MIT License）开发，沿用 MIT 协议并保留原作者版权声明，详见 [LICENSE](LICENSE)。

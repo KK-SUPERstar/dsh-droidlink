@@ -635,6 +635,7 @@
  "上一级": "Up",
  "下一步：执行注入": "Next: run the injection",
  "下载 Tailscale": "Download Tailscale",
+ "下载安卓 App（APK）": "Download Android App (APK)",
  "不填就用这台电脑的主机名": "Leave empty to use this computer's hostname",
  "不带会话（只有配置和插件）": "Without sessions (settings and plugins only)",
  "不想装 Tailscale 的话就打开这个：走 Cloudflare 的免费隧道，手机在外面用流量也能连进来。": "If you do not want to install Tailscale, turn this on: it uses a free Cloudflare tunnel, so the phone can connect over mobile data when you are out.",

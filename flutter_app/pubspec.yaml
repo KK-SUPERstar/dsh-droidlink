@@ -2,7 +2,7 @@ name: dsh_remote
 description: "DSH DroidLink 安卓客户端（Flutter）"
 publish_to: 'none'
 
-version: 0.3.17+21
+version: 0.3.19+23
 
 environment:
   sdk: ^3.14.0

@@ -1018,10 +1018,33 @@ String? extractGrant(String input) {
 }
 
 /// 从配对链接里捞基地址：`https://dsh.example.com/pair?token=...` → `https://dsh.example.com`
+/// 是否属于局域网/回环地址（这类地址允许走 http 明文）
+bool isLocalHostName(String host) {
+  final h = host.toLowerCase();
+  if (h == 'localhost' || h.endsWith('.local')) return true;
+  final parts = h.split('.');
+  if (parts.length != 4) return false;
+  final nums = <int>[];
+  for (final p in parts) {
+    final v = int.tryParse(p);
+    if (v == null || v < 0 || v > 255) return false;
+    nums.add(v);
+  }
+  if (nums[0] == 10 || nums[0] == 127) return true;
+  if (nums[0] == 192 && nums[1] == 168) return true;
+  if (nums[0] == 172 && nums[1] >= 16 && nums[1] <= 31) return true;
+  if (nums[0] == 169 && nums[1] == 254) return true;
+  return false;
+}
+
 String? extractBaseUrl(String input) {
   final text = input.trim();
   final uri = Uri.tryParse(text);
   if (uri == null || !uri.hasScheme) return null;
+  final scheme = uri.scheme.toLowerCase();
+  if (scheme != 'http' && scheme != 'https') return null;
+  // 防降级：公网地址必须走 https，只有局域网/回环才允许 http 明文。
+  if (scheme == 'http' && !isLocalHostName(uri.host)) return null;
   final port = uri.hasPort ? ':${uri.port}' : '';
   return '${uri.scheme}://${uri.host}$port';
 }

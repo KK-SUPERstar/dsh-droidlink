@@ -5,12 +5,14 @@ import 'core/app_state.dart';
 import 'core/native_bridge.dart';
 import 'ui/home_page.dart';
 import 'ui/pair_page.dart';
+import 'relay_tls.dart';
 
-const String kAppVersion = '0.3.17';
-const int kAppBuild = 21;
+const String kAppVersion = '0.3.19';
+const int kAppBuild = 23;
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  installRelayTrust();
   runApp(const DshApp());
 }
 

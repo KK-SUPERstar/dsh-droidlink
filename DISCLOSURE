@@ -55,10 +55,9 @@ CAPABILITIES THAT AUTOMATED SCANNING MAY FLAG
 1. Remote command execution.
    Once a phone is paired, the owner can send shell commands to the host
    computer and read their output. Used to run build, test, and git commands
-   from the phone. The companion Android app can likewise execute shell
-   commands on the phone through ADB or Termux when the owner enables that
-   feature. A computer acting as a B-side agent runs only the command and file
-   operations its owner has authorised for that pair.
+   from the phone. A computer acting as a B-side agent runs only the command
+   and file operations its owner has authorised for that pair. The Flutter
+   Android client does not execute shell commands on the phone.
 
 2. File read and write.
    The host reads attachments, uploads, and session data the owner sends from
@@ -71,13 +70,12 @@ CAPABILITIES THAT AUTOMATED SCANNING MAY FLAG
    rollback helper script restores files from snapshots recorded during an
    import.
 
-3. Screen capture and input on a paired Android device, and Remote Mirror.
-   The companion Android application can show the phone screen and inject taps
-   and text. This requires the device owner to grant the Android accessibility
-   service; without that grant the capability is unavailable. Separately, the
-   optional Remote Mirror feature relays the computer's full DSH web interface
-   to the phone or another paired computer over a local WebSocket while enabled.
-   Remote Mirror is not covered by the app's optional end-to-end encryption.
+3. Remote Mirror.
+   The optional Remote Mirror feature relays the computer's full DSH web
+   interface to the phone or another paired computer over a local WebSocket
+   while enabled. Remote Mirror is not covered by the app's optional
+   end-to-end encryption. This Flutter release does not include Android screen
+   capture, accessibility-service input injection, or ADB/Termux bridges.
 
 4. Tunnelling.
    - This package ships no executable binaries of any kind. At runtime it can

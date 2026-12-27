@@ -1,0 +1,28 @@
+name: dsh_remote
+description: "DSH DroidLink 安卓客户端（Flutter）"
+publish_to: 'none'
+
+version: 0.3.17+21
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  http: ^1.2.2
+  shared_preferences: ^2.3.2
+  file_picker: ^13.6.3
+  mobile_scanner: ^7.5.1
+  sqflite: ^2.4.8
+  path: ^1.9.1
+  webview_flutter: ^4.14.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
